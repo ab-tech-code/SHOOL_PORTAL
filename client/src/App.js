@@ -12,6 +12,8 @@ import CommunicationPage from './pages/admin/CommunicationPage';
 import AdminLogin from './pages/admin/AdminLogin';
 import StudentLogin from './pages/StudentLogin';
 import StudentDashboard from './pages/StudentDashboard';
+import AdmittedDashboard from './pages/AdmittedDashboard';
+import RejectedDashboard from './pages/RejectedDashboard';
 import PrivateRoute from './components/PrivateRoute';
 import AdminApplicationView from './pages/admin/AdminApplicationView';
 import NotFound from './pages/NotFound';
@@ -82,6 +84,22 @@ function App() {
             element={
               <PrivateRoute role="student">
                 <StudentDashboard />
+              </PrivateRoute>
+            }
+          />
+          <Route
+            path="/student/admitted-dashboard"
+            element={
+              <PrivateRoute role="student">
+                <AdmittedDashboard />
+              </PrivateRoute>
+            }
+          />
+          <Route
+            path="/student/rejected-dashboard"
+            element={
+              <PrivateRoute role="student">
+                <RejectedDashboard />
               </PrivateRoute>
             }
           />

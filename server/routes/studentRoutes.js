@@ -55,4 +55,16 @@ router.get('/dashboard', authMiddleware, roleMiddleware('student'), async (req, 
   }
 });
 
+// 📄 Get Student Application
+router.get('/application', authMiddleware, roleMiddleware('student'), async (req, res) => {
+  try {
+    const application = await Application.findOne({ student: req.user.id });
+    if (!application) return res.status(404).json({ error: 'Application not found' });
+    res.json(application);
+  } catch (err) {
+    console.error('❌ Application fetch error:', err.message);
+    res.status(500).json({ error: 'Server error' });
+  }
+});
+
 module.exports = router;
