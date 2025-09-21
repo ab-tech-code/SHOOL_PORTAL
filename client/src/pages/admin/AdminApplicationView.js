@@ -69,7 +69,7 @@ const AdminApplicationView = () => {
       <label>Student ID:</label>
       <input type="text" value={studentID} onChange={(e) => setStudentID(e.target.value)} />
 
-      <label>Reviewer Notes:</label>
+      <label>Admission Letter (for admitted students):</label>
       <textarea value={notes} onChange={(e) => setNotes(e.target.value)} />
 
       <button onClick={handleSave} disabled={saving}>

@@ -58,20 +58,43 @@ router.put(
   roleMiddleware('admin'),
   async (req, res) => {
     try {
-      const { status, studentID, notes } = req.body;
+      const { status, studentID, notes: admissionLetter } = req.body;
 
+      // Prepare application update data
+      const updateData = {
+        status,
+        studentID,
+        reviewedBy: req.user._id,
+        updatedAt: Date.now(),
+      };
+
+      // If admitted, save the notes as an admission letter
+      if (status === 'Admitted') {
+        updateData.admissionLetter = admissionLetter;
+      } else {
+        // If status is not 'Admitted', you might want to clear the letter
+        updateData.admissionLetter = ''; // Or handle as needed
+      }
+
+      // Find the application and update it
       const updatedApp = await Application.findByIdAndUpdate(
         req.params.id,
-        {
-          status,
-          studentID,
-          notes,
-          reviewedBy: req.user._id
-        },
+        updateData,
         { new: true }
       ).populate('student reviewedBy');
 
-      if (!updatedApp) return res.status(404).json({ error: 'Application not found' });
+      if (!updatedApp) {
+        return res.status(404).json({ error: 'Application not found' });
+      }
+
+      // Sync the status with the corresponding Student model
+      if (updatedApp.student) {
+        await Student.findByIdAndUpdate(updatedApp.student._id, {
+          status: updatedApp.status,
+          studentID: updatedApp.studentID, // Also sync studentID
+        });
+        console.log(`✅ Synced status for student: ${updatedApp.student.email}`);
+      }
 
       console.log('✅ Application updated:', updatedApp._id);
       res.json(updatedApp);
