@@ -1,0 +1,136 @@
+/* Page layout */
+.student-login-page {
+  display: flex;
+  min-height: 100vh;
+  background: #f9f9f9;
+}
+
+/* Left side slider */
+.login-slider {
+  flex: 1;
+  background-size: cover;
+  background-position: center;
+  animation: slideShow 18s infinite;
+  position: relative;
+  display: none;
+}
+
+.login-slider .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 32, 71, 0.6); 
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+}
+
+.login-slider h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.login-slider p {
+  font-size: 1.1rem;
+  max-width: 400px;
+}
+
+/* Slider images */
+@keyframes slideShow {
+  0% { background-image: url("../assets/img/heroImage1.jpeg"); }
+  33% { background-image: url("../assets/img/heroImage2.jpg"); }
+  66% { background-image: url("../assets/img/heroImage3.webp"); }
+  100% { background-image: url("../assets/img/hero-section.png"); }
+}
+
+/* Right side login form */
+.student-login-container {
+  max-width: 400px;
+  width: 100%;
+  margin: auto;
+  padding: 2rem;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.1);
+}
+
+.school-logo {
+  display: block;
+  width: 100px;
+  margin: 0 auto 1rem;
+}
+
+.student-login-container h2 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: #004080;
+}
+
+form input,
+form button {
+  width: 100%;
+  height: 48px; 
+  margin-bottom: 1rem;
+  border-radius: 4px;
+  font-size: 16px;
+  box-sizing: border-box; 
+}
+
+/* Input-specific */
+form input {
+  padding: 0 0.8rem;
+  border: 1px solid #ccc;
+}
+
+/* Button-specific */
+form button {
+  background-color: #004080;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+form button:hover {
+  background-color: #003060;
+}
+
+
+.error {
+  color: red;
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.register-link {
+  text-align: center;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}
+
+.register-link a {
+  color: #004080;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.register-link a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (min-width: 900px) {
+  .login-slider {
+    display: block; 
+  }
+
+  .student-login-container {
+    flex: 1;
+    margin: auto 4rem;
+  }
+}

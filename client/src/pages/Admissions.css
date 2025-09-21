@@ -1,0 +1,123 @@
+/* General Page Styles */
+.admission {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: #f9f9f9;
+  color: #333;
+  line-height: 1.6;
+}
+
+.admission-hero {
+  background: linear-gradient(rgba(0, 33, 71, 0.8), rgba(0, 33, 71, 0.8)),
+    url("../assets/img/heroImage1.jpeg") center/cover no-repeat;
+  color: white;
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.admission-hero h1 {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+.admission-hero p {
+  max-width: 700px;
+  margin: 0 auto;
+  font-size: 1.2rem;
+}
+
+/* Info Section */
+.admission-info {
+  max-width: 1100px;
+  margin: 60px auto;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.admission-info h2 {
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  color: #076a11;
+}
+
+.info-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.info-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s;
+}
+
+.info-card:hover {
+  transform: translateY(-5px);
+}
+
+.info-card h3 {
+  color: #1e5799;
+  margin-bottom: 10px;
+}
+
+/* Apply Now */
+.apply-now {
+  background: #eaf3ff;
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.apply-now h2 {
+  font-size: 2.2rem;
+  margin-bottom: 15px;
+  color: #076a11;
+}
+
+.apply-now p {
+  max-width: 600px;
+  margin: 0 auto 20px;
+}
+
+.apply-btn {
+  display: inline-block;
+  background: #002147;
+  color: white;
+  padding: 12px 30px;
+  border-radius: 6px;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: background 0.3s ease;
+}
+
+.apply-btn:hover {
+  background: #0a3d62;
+}
+
+/* FAQ Section */
+.faq {
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 0 20px;
+}
+
+.faq h2 {
+  text-align: center;
+  font-size: 2.2rem;
+  margin-bottom: 30px;
+  color: #076a11;
+}
+
+.faq-item {
+  background: white;
+  margin-bottom: 15px;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.faq-item h3 {
+  margin-bottom: 8px;
+  color: #1e5799;
+}

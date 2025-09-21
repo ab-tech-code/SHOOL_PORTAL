@@ -1,0 +1,134 @@
+.footer {
+  background: #31a31f;
+  color: #fff;
+  padding: 3rem 2rem;
+  margin-top: 3rem;
+  animation: fadeIn 1.5s ease-in;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+}
+
+.footer h3,
+.footer h4 {
+  color: #FFB539; /* gold highlight */
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.footer p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #ecf1f9;
+}
+
+/* Quick Links */
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-col ul li {
+  margin-bottom: 0.6rem;
+}
+
+.footer-col ul li a {
+  color: #fff;
+  text-decoration: none;
+  transition: color 0.3s, transform 0.3s;
+  position: relative;
+}
+
+.footer-col ul li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 2px;
+  background: #31a31f; /* UniAbuja green underline */
+  transition: width 0.3s ease;
+}
+
+.footer-col ul li a:hover {
+  color: #FFB539; /* gold hover */
+  transform: translateX(5px);
+}
+
+.footer-col ul li a:hover::after {
+  width: 100%;
+}
+
+/* Social Icons */
+.social-icons {
+  display: flex;
+  gap: 1rem;
+}
+
+.social-icons a {
+  color: #fff;
+  font-size: 1.3rem;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.4s ease;
+}
+
+.social-icons a:hover {
+  background: #31a31f;
+  border-color: #31a31f;
+  color: #fff;
+  transform: scale(1.1) rotate(8deg);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer {
+    text-align: center;
+  }
+
+  .social-icons {
+    justify-content: center;
+  }
+}
+
+/* Logo in footer */
+.footer-logo {
+  height: 40px;
+  width: auto;
+  margin-bottom: 1rem;
+}
+
+.footer-logo {
+  background-color: #ecf1f9;
+  margin: 0;
+  padding: 0;
+  border-radius: 0 0 400px 0;
+}
+
+.footer-logo-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+@media (max-width: 768px) {
+  .footer-logo-col {
+    align-items: center;
+  }
+}

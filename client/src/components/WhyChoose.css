@@ -1,0 +1,27 @@
+.why-choose {
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.why-choose h2 {
+  color: #002147;
+  margin-bottom: 2rem;
+}
+
+.reasons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+}
+
+.reason {
+  background: #002147;
+  color: #fff;
+  padding: 2rem;
+  border-radius: 10px;
+  transition: transform 0.3s;
+}
+
+.reason:hover {
+  transform: translateY(-5px);
+}
